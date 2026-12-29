@@ -1,0 +1,24 @@
+#!/bin/sh
+# Git pre-commit: the project rules hold whatever tool changed the files
+# (Edit/Write hooks do not see Bash, sed, heredocs or scripts).
+# Enabled by: git config core.hooksPath scripts/githooks
+# Checks the working tree of the worktree being committed.
+
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+
+if command -v python >/dev/null 2>&1; then
+    py="python"
+else
+    py="uv run --no-project python"
+fi
+
+fail=0
+$py scripts/check_line_limit.py || fail=1
+$py scripts/check_slice_imports.py || fail=1
+
+if [ "$fail" -ne 0 ]; then
+    echo "COMMIT ZASTAVEN: porušená pravidla projektu (výpis výše). Oprav kód, ne kontrolu." >&2
+    exit 1
+fi
+exit 0

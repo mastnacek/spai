@@ -1,0 +1,14 @@
+/target
+/dist
+
+# pracovní soubory pluginů agentů
+/.uma/
+
+# nastavení s klíčem — nikdy do repa
+spai-settings.json
+auth.json
+
+# systémové soubory
+Thumbs.db
+desktop.ini
+.DS_Store

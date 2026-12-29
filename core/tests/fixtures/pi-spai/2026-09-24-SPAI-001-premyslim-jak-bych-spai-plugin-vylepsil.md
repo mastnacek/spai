@@ -1,0 +1,15 @@
+---
+type: Todo
+title: "premyslim jak bych spai plugin vylepsil"
+timestamp: 2026-09-24 11:18:30
+status: note
+source: pi-spai
+facets:
+  project: pi-spai
+  project_path: D:/projects/pi/plugins/pi-spai
+spai_symbol: '-'
+---
+
+# SPAI-001: premyslim jak bych spai plugin vylepsil
+
+- premyslim jak bych spai plugin @D:/projects/pi/plugins/pi-spai/ vylepsil
